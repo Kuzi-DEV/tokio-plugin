@@ -2,7 +2,7 @@
   "mcpServers": {
     "tokio": {
       "command": "uvx",
-      "args": ["--from", "tokio-ai[mcp]==0.7.0", "tokio-ai-mcp"]
+      "args": ["--from", "tokio-ai[mcp]==0.7.5", "tokio-ai-mcp"]
     }
   }
 }

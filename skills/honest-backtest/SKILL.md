@@ -1,6 +1,6 @@
 ---
 name: honest-backtest
-description: Use when the user asks whether a trading strategy, signal, indicator, backtest or prediction-market betting record works, or asks you to research, test or compare trading ideas. Runs every result through TokIO's checks so luck, market drift and lookahead aren't reported as edge.
+description: Use when the user asks whether a trading strategy, signal, indicator, backtest, freqtrade hyperopt or prediction-market betting record works, or asks you to research, test or compare trading ideas. Runs every result through TokIO's checks so luck, market drift and lookahead aren't reported as edge.
 ---
 
 # Honest backtesting with TokIO
@@ -18,7 +18,10 @@ The TokIO tools check results; you do the research in code as usual. Follow thes
    market rose will fail here, and that is the correct answer. Use `vs="cash"` only when the user
    asks whether it made money at all.
 4. For returns you computed yourself, run `check_backtest` with one column per variant.
-5. For prediction-market bets, run `check_contracts` with the REAL fill prices paid.
+5. For freqtrade, run `check_freqtrade` on `user_data/hyperopt_results` (or `backtest_results`).
+   It tests the hyperopt winner against every epoch it was picked from; don't re-test the winner
+   alone with `check_backtest`.
+6. For prediction-market bets, run `check_contracts` with the REAL fill prices paid.
 
 ## Reporting
 

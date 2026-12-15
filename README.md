@@ -16,6 +16,7 @@ knows about the other fourteen.
 
 - *"Test 5, 20 and 50 day momentum on QQQ with TokIO, against simply holding QQQ."*
 - *"Here's my backtest CSV with one column per parameter set. Is the best one real?"*
+- *"I just ran a freqtrade hyperopt. Is the winner real or did it get lucky?"*
 - *"I bet on these 400 Kalshi contracts at these prices. Do I have an edge, or was it luck?"*
 - *"Show me TSLA's implied-volatility surface."*
 - *"How many strategies have we tried this session?"*
@@ -47,12 +48,14 @@ and run `/mcp` to reconnect; later starts are instant.
 ## What's inside
 
 - **MCP server** (`tokio`), from the open-source [tokio-ai](https://github.com/Kuzi-DEV/Tokio-ai)
-  Python package, version pinned to 0.7.0 and started with `uvx`. Tools:
+  Python package, version pinned to 0.7.5 and started with `uvx`. Tools:
   - `get_prices`: daily price history for a ticker, saved as a CSV.
   - `backtest_positions`: backtest daily positions with next-day fills and costs,
     tested against holding the market by default, plus a lookahead check.
   - `check_backtest`: Deflated Sharpe, HAC p-values, Romano-Wolf correction for grids,
     probability of backtest overfitting, robustness checks.
+  - `check_freqtrade`: reads freqtrade's hyperopt or backtest results and tests the
+    winner against every epoch or strategy it was picked from.
   - `check_contracts`: exact test for prediction-market bets (Kalshi/Polymarket style).
   - `vol_surface`: implied-volatility surface with an interactive 3D plot.
   - `put_call`: daily Cboe put/call volume since 2006.
@@ -62,7 +65,7 @@ and run `/mcp` to reconnect; later starts are instant.
 
 ## What it runs, sends and fetches
 
-- Runs locally on your machine via `uvx`, which downloads `tokio-ai` 0.7.0 and its
+- Runs locally on your machine via `uvx`, which downloads `tokio-ai` 0.7.5 and its
   dependencies from PyPI the first time.
 - Fetches public market data over HTTPS: Yahoo Finance (`query1.finance.yahoo.com`, price
   history and the 13-week T-bill rate) and Cboe (`cdn.cboe.com`, delayed option quotes and
