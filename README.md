@@ -30,7 +30,7 @@ p = 0.79. Each rule made +240% to +576% while simply holding SPY made +861%.
 
 ## Install
 
-Requires [uv](https://docs.astral.sh/uv/) (which provides `uvx`) on the machine where the
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer on the machine where the
 tools run. Works in Claude Code and in Cowork sessions on your computer; in claude.ai chat
 only the skill loads, because the tools run locally.
 
@@ -48,7 +48,7 @@ and run `/mcp` to reconnect; later starts are instant.
 ## What's inside
 
 - **MCP server** (`tokio`), from the open-source [tokio-ai](https://github.com/Kuzi-DEV/Tokio-ai)
-  Python package, version pinned to 0.7.5 and started with `uvx`. Tools:
+  Python package, version 0.7.5, with every dependency pinned in `uv.lock` and started with `uv run --frozen`. Tools:
   - `get_prices`: daily price history for a ticker, saved as a CSV.
   - `backtest_positions`: backtest daily positions with next-day fills and costs,
     tested against holding the market by default, plus a lookahead check.
@@ -65,8 +65,8 @@ and run `/mcp` to reconnect; later starts are instant.
 
 ## What it runs, sends and fetches
 
-- Runs locally on your machine via `uvx`, which downloads `tokio-ai` 0.7.5 and its
-  dependencies from PyPI the first time.
+- Runs locally on your machine via `uv run`, which downloads `tokio-ai` 0.7.5 and its
+  dependencies from PyPI the first time, at the exact versions and hashes in `uv.lock`.
 - Fetches public market data over HTTPS: Yahoo Finance (`query1.finance.yahoo.com`, price
   history and the 13-week T-bill rate) and Cboe (`cdn.cboe.com`, delayed option quotes and
   daily put/call statistics).
